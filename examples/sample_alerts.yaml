@@ -1,0 +1,76 @@
+# Sample Alpha Alerts Configuration
+# MiMo Alpha Radar - Alert Templates
+
+alerts:
+  - name: "viral_breakout"
+    description: "Token experiencing explosive social velocity"
+    level: alpha
+    conditions:
+      viral_velocity: "> 80"
+      sentiment_score: "> 0.5"
+      min_mentions: 100
+    cooldown_seconds: 300
+    notification:
+      telegram: true
+      discord: true
+      webhook: true
+
+  - name: "kol_accumulation"
+    description: "Multiple credible KOLs discussing a token"
+    level: warning
+    conditions:
+      kol_mentions: ">= 3"
+      min_credibility: 0.7
+      community_growth: "> 1.0"
+    cooldown_seconds: 600
+
+  - name: "narrative_shift"
+    description: "Sector rotation detected"
+    level: info
+    conditions:
+      narrative_momentum: "> 60"
+      sentiment_score: "> 0.3"
+    cooldown_seconds: 1800
+
+  - name: "fear_spike"
+    description: "Extreme fear detected - potential buying opportunity"
+    level: alpha
+    conditions:
+      fear_greed_index: "< 20"
+      volume_normalized: "> 0.5"
+    cooldown_seconds: 3600
+
+  - name: "bot_flood"
+    description: "Coordinated bot activity detected for token"
+    level: critical
+    conditions:
+      bot_ratio: "> 0.4"
+      mention_velocity: "> 50"
+    cooldown_seconds: 900
+
+  - name: "community_surge"
+    description: "Rapid community growth detected"
+    level: warning
+    conditions:
+      member_growth_24h: "> 5.0"
+      engagement_rate: "> 0.15"
+    cooldown_seconds: 7200
+
+# Token watchlist
+watchlist:
+  - BTC
+  - ETH
+  - SOL
+  - PEPE
+  - WIF
+  - RENDER
+  - TAO
+  - JUP
+
+# Platform weights for cross-platform scoring
+platform_weights:
+  twitter: 0.35
+  telegram: 0.25
+  reddit: 0.20
+  discord: 0.10
+  farcaster: 0.10

@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  radar:
+    build: .
+    container_name: mimo-alpha-radar
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+  redis:
+    image: redis:7-alpine
+    container_name: radar-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  worker:
+    build: .
+    container_name: radar-worker
+    command: python -m radar.worker
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+volumes:
+  redis_data:
